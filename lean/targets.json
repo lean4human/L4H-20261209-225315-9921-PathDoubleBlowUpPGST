@@ -24,6 +24,30 @@
           "value": "这个猜想考察，此前路径图结果留下的这类整除情形，是否都能排除转移概率任意接近 1 的量子态转移。"
         }
       },
+      "review": {
+        "boundary_cases": "The smallest size is eleven. Both t and 2 ^ t * r are at least one, so subtracting one gives the same result in the natural numbers and the integers. The inherited adjacency rule applies at both endpoints.",
+        "correspondence": {
+          "conclusion": "Each eligible vertex is asserted to have no pretty good state transfer between its two copies in the double blow-up.",
+          "correspondence": "The Fin index is one below the paper label. Pairing that index with the copy coordinate gives the same twins, and the Lean norm limit is the manuscript PGST predicate.",
+          "definitions": "The frozen manuscript uses consecutive path labels, inherited adjacency on the two copies, the adjacency-matrix exponential, and convergence of transition-entry moduli to one.",
+          "hypotheses": "The exponent is an integer at least two, r is an odd prime, and the one-based label in the specified path is divisible by 2 raised to the exponent (t − 1).",
+          "reviewer": "site-review-OnRgqDnE_UxC4msiMYNzzsEN7V2KrBV5TRBHAQCQ6FE",
+          "scope": "The target registers the universal nontransfer conjecture. The follow-up classification in §12 and the periodicity and transfer questions for cones are independent.",
+          "source_statement": "Conjecture 1 in §8, p. 8 asserts nontransfer between the two copies of every eligible vertex. The first question in §12, p. 13 revisits this assertion."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines its own path, double blow-up, and PGST. The fixed TrureTuring dependency is imported by the separate proof candidate.",
+        "domains": "The parameter bounds permit natural-number representations. Fin n indexes the path, Fin 2 × Fin n indexes its double blow-up, and the walk uses real times and complex matrix entries.",
+        "evidence": {
+          "audit_sha256": "3e176a4f9b1d674eb3353cc359d18a9df2173d8dd5d5eeda6aefe70f86a4c2b0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9807fb2347d451bf6b9f9ce349215bd3fafa3271cc0d29969fedecc0ebc3ae22"
+        },
+        "nonvacuity": "At t = 2 and r = 3, the path has eleven vertices and paper label 4 is divisible by two. The fixed refutation uses its distinct twins.",
+        "preparer": "site-publication-3658b1980c828a2f3ee4749ac0aa01364598b38d",
+        "reviewer": "site-review-OnRgqDnE_UxC4msiMYNzzsEN7V2KrBV5TRBHAQCQ6FE",
+        "source_sha256": "6cfd880f83b6e06bc96e863d90f11d4a874542a50d29bd9b132cd718f96c4ed6",
+        "target_digest": "fef0ebcc4adf55c6ff16ac193972ccacce13710ada3b4b6918d91e680a479500"
+      },
       "source": {
         "authors": [
           "Bikash Bhattacharjya",
@@ -36,7 +60,7 @@
         "revision": "3658b1980c828a2f3ee4749ac0aa01364598b38d",
         "sha256": "6cfd880f83b6e06bc96e863d90f11d4a874542a50d29bd9b132cd718f96c4ed6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fef0ebcc4adf55c6ff16ac193972ccacce13710ada3b4b6918d91e680a479500"
     }
   }
