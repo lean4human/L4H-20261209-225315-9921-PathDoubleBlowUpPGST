@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-225315-9921-PathDoubleBlowUpPGST",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $t\\ge 2$ be an integer and $r$ an odd prime, and set $n=2^t r-1$. Is it true that, for every such $t,r$ and every vertex $u$ of $P_n$ with $2^{t-1}\\mid u$, the double blow-up of $P_n$ has no pretty good state transfer between $(0,u)$ and $(1,u)$?",
+          "title": "Pretty good state transfer in double blow-ups of paths (Bhattacharjya–Monterde–Pal, Conjecture 1)",
+          "value": "The conjecture asks whether the divisibility class left by the preceding path results gives a uniform obstruction to quantum transfer with probability arbitrarily close to one."
+        },
+        "zh": {
+          "statement": "设 $t\\ge 2$ 为整数，$r$ 为奇素数，并令 $n=2^t r-1$。对每组这样的 $t,r$ 以及 $P_n$ 中满足 $2^{t-1}\\mid u$ 的每个顶点 $u$，在 $P_n$ 的二重吹胀图中，$(0,u)$ 和 $(1,u)$ 之间是否都不会发生近完美态转移？",
+          "title": "路径图二重吹胀中的近完美态转移（Bhattacharjya–Monterde–Pal 猜想 1）",
+          "value": "这个猜想考察，此前路径图结果留下的这类整除情形，是否都能排除转移概率任意接近 1 的量子态转移。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Bikash Bhattacharjya",
+          "Hermie Monterde",
+          "Hiranmoy Pal"
+        ],
+        "locator": "arXiv:2308.13887v2, §8 “Paths”, Conjecture 1, p. 8. The first question in the path paragraph of §12, p. 13, restates it.",
+        "path": "README.md",
+        "prior_credit": "Bhattacharjya, Monterde and Pal give the spectral criterion in Theorem 3 and identify the remaining path parameters after Theorems 8 and 9. They propose Conjecture 1 for that family. The cited TrureTuring declaration refutes the conjecture at $t=2$, $r=3$, $n=11$ and path vertex $u=4$.",
+        "revision": "3658b1980c828a2f3ee4749ac0aa01364598b38d",
+        "sha256": "6cfd880f83b6e06bc96e863d90f11d4a874542a50d29bd9b132cd718f96c4ed6"
+      },
+      "state": "preparing",
+      "target_digest": "fef0ebcc4adf55c6ff16ac193972ccacce13710ada3b4b6918d91e680a479500"
+    }
+  }
 }
