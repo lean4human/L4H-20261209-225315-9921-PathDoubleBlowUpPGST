@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The minimum values t = 2 and r = 3 give eleven vertices. Thus 2 ^ t * r is positive and subtraction agrees with the integer formula.",
+      "clause": "path-parameters",
+      "conclusion": "Each admissible parameter pair receives the same conditional nontransfer conclusion for its eligible vertices.",
+      "definitions": "The natural number expression 2 ^ t * r - 1 gives the vertex count and instantiates the size of the Fin type.",
+      "dependencies": "The formal parameter conditions use Mathlib natural-number exponentiation, multiplication, primality, and parity.",
+      "hypotheses": "The arrows impose 2 ≤ t, r.Prime, and Odd r separately, preserving both the primality and oddness requirements.",
+      "nonvacuity": "The choices t = 2 and r = 3 meet all three parameter hypotheses, and paper vertex 4 is eligible in their path.",
+      "quantifiers": "The conjecture applies to every integer t at least two and every odd prime r, before it quantifies over the path vertices.",
+      "scope_and_credit": "These parameter restrictions are those of Bhattacharjya, Monterde and Pal in §8, Conjecture 1 of the fixed arXiv version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first and last labels lie in the carrier and each has one adjacent vertex for the admitted sizes. Diagonal entries are zero.",
+      "clause": "path-adjacency",
+      "conclusion": "The adjacency matrix has a complex entry of one exactly for consecutive labels and zero for all other pairs.",
+      "definitions": "Translating each index i to the paper label i.val + 1 carries the matrix condition to adjacency of consecutive labels.",
+      "dependencies": "The blow-up adjacency is defined by this path matrix. The shift of the labels also enters the divisibility hypothesis.",
+      "hypotheses": "The Fin n carrier bounds each index by n. Adding one gives a paper label between 1 and n inclusive.",
+      "nonvacuity": "For the admitted n = 11, the first two path labels are represented by indices 0 and 1 and their matrix entry is one.",
+      "quantifiers": "The adjacency definition considers every ordered pair of vertices in Fin n and is symmetric in the two indices.",
+      "scope_and_credit": "The path and one-based labels agree with Example 2 in §4 and the eigenvalue support convention in §8 of the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Copies of adjacent path endpoints and their neighbors use the same rule, including when the copy indices differ.",
+      "clause": "double-blow-up",
+      "conclusion": "The entry is determined solely by whether the two underlying path vertices are neighbors. The two copies of one path vertex have entry zero.",
+      "definitions": "The first coordinate selects one of two copies, and the second coordinate indexes the underlying path vertex.",
+      "dependencies": "The construction projects both vertices to their path coordinates and uses the preceding path adjacency matrix.",
+      "hypotheses": "The second coordinates belong to the same n-vertex path. There is no condition on their copy coordinates for adjacency.",
+      "nonvacuity": "At n = 11 the carrier has 22 vertices. Both copies of label 4 exist and are distinct, as required for the transfer assertion.",
+      "quantifiers": "The rule applies to every pair in Fin 2 × Fin n and to all combinations of their two copy indices.",
+      "scope_and_credit": "This is the two-copy instance of the independent-set blow-up from §2 of the paper. Figure 1 illustrates its copy labels.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition t ≥ 2 makes t - 1 at least one. The endpoint labels are part of the vertex domain and are tested by the same divisibility condition.",
+      "clause": "vertex-divisibility",
+      "conclusion": "The nontransfer conclusion is required at each divisible label under the corresponding parameter hypotheses.",
+      "definitions": "A paper vertex label u is represented by the Fin index with value u - 1. The dividend is therefore the index value plus one.",
+      "dependencies": "The clause relies on the vertex count, the one-based labeling bijection, and natural-number divisibility.",
+      "hypotheses": "For the vertices covered by the conjecture the one-based label is divisible by the positive integer 2 ^ (t - 1).",
+      "nonvacuity": "For t = 2 and r = 3, paper label 4 is within 1 through 11 and divisible by 2. Its Fin index is 3.",
+      "quantifiers": "The vertex quantifier ranges over all path vertices separately for each pair of admissible parameters.",
+      "scope_and_credit": "The divisibility class is the one singled out in §8, Conjecture 1 and repeated in the path paragraph of §12.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At s = 0 the evolution is the identity. The definition allows zero and negative real times, consistent with §1.",
+      "clause": "adjacency-evolution",
+      "conclusion": "The expression under the limit is the modulus of the entry of U at the specified real time and the two vertices.",
+      "definitions": "The two scalar minus signs give the matrix exponent isA at s = τ k. The outer norm is that of the complex entry.",
+      "dependencies": "The expression uses Mathlib complex scalars, real scalar multiplication, and the normed-space exponential on square matrices.",
+      "hypotheses": "A is instantiated with the double-blow-up adjacency matrix on the finite carrier. The times are real.",
+      "nonvacuity": "For every allowed path and every real time the square complex matrix exponential and its vertex entries are defined.",
+      "quantifiers": "Evolution is evaluated at each real time τ k in the sequence, and the selected matrix entry uses the specified vertices.",
+      "scope_and_credit": "The sign agrees with the paper’s §1 convention. The negative sign in §3 equation (2) is recovered by replacing s with -s, which preserves the existential real-time sequence condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The convergence is in the sequence index. The time values themselves need no ordering or divergence assumption under the §1 definition.",
+      "clause": "pgst-limit",
+      "conclusion": "The modulus of the transition entry between the designated vertices tends to one along the witness sequence.",
+      "definitions": "The entry norm is the complex modulus. Tendsto from atTop to the neighborhood filter 𝓝 1 is convergence of the sequence to one.",
+      "dependencies": "The limit uses Mathlib Filter.Tendsto and the topology on the real-valued norm of a complex scalar.",
+      "hypotheses": "The predicate is defined for a finite vertex type with decidable equality, a square complex adjacency matrix, and two vertices.",
+      "nonvacuity": "The upstream vertex-four instance contains a sequence witnessing the predicate in the admitted eleven-vertex path blow-up.",
+      "quantifiers": "PGST requires existence of a real-time sequence indexed by natural numbers. Its modulus converges along k tending to infinity.",
+      "scope_and_credit": "This is the definition of PGST in §1, pp. 1–2, expressed through the entry modulus. The probability interpretation follows from its square.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The conjecture quantifies over every admitted divisible label, including the refuting label 4 when t = 2 and r = 3.",
+      "clause": "twin-nontransfer",
+      "conclusion": "The target asserts that these twins have no PGST. A PGST instance with the admitted parameters refutes that universal assertion.",
+      "definitions": "The pair has two different copy coordinates and the same underlying vertex. The matrix in the predicate is their double blow-up adjacency.",
+      "dependencies": "The frozen proposition takes its sign and quantifiers from Conjecture 1 and uses the path, blow-up, and PGST definitions above.",
+      "hypotheses": "The conclusion applies under t ≥ 2, odd primality of r, and divisibility of the one-based label by 2 ^ (t - 1).",
+      "nonvacuity": "The fixed result uses t = 2, r = 3 and Fin 11 index 3. Its positive PGST witness makes the negated conclusion false at that instance.",
+      "quantifiers": "After choosing an arbitrary admissible t, r and vertex, the positive conjecture asserts the negation of the existential PGST predicate.",
+      "scope_and_credit": "Bhattacharjya, Monterde and Pal propose this conjecture. The fixed TrureTuring result supplies a refutation. The §12 parameter classification is a separate question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9807fb2347d451bf6b9f9ce349215bd3fafa3271cc0d29969fedecc0ebc3ae22",
+  "repository": "lean4human/L4H-20261209-225315-9921-PathDoubleBlowUpPGST",
+  "reviewer_operation": "site-review-OnRgqDnE_UxC4msiMYNzzsEN7V2KrBV5TRBHAQCQ6FE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture 1 in §8, p. 8 and its first restatement in §12, p. 13 specify one universal conditional nontransfer claim. The clauses cover the parameter domains and path length, one-based path adjacency, the two-copy graph, the divisibility hypothesis, the adjacency-matrix evolution and modulus limit from §§1–2, and the nontransfer conclusion for the designated pair. The paper’s subsequent parameter classification and nonregular-cone questions belong to separate source coordinates.",
+  "source_digest": "6cfd880f83b6e06bc96e863d90f11d4a874542a50d29bd9b132cd718f96c4ed6",
+  "target_id": "proposition"
+}

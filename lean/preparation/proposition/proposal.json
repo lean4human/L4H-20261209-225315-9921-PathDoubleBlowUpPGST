@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $t\\ge 2$ be an integer and $r$ an odd prime, and set $n=2^t r-1$.",
+      "id": "path-parameters",
+      "lean_fragment": "∀ t r : ℕ, 2 ≤ t → r.Prime → Odd r →\n    ∀ u : Fin (2 ^ t * r - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The path $P_n$ has vertices $1,\\ldots,n$ with edges between consecutive labels.",
+      "id": "path-adjacency",
+      "lean_fragment": "noncomputable def PathDoubleBlowUpPGST.pathAdj (n : ℕ) : Matrix (Fin n) (Fin n) ℂ :=\n  fun i j => if i.val + 1 = j.val ∨ j.val + 1 = i.val then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its double blow-up has vertices $(a,u)$ with $a\\in\\{0,1\\}$ and $1\\le u\\le n$. Vertices $(a,u)$ and $(b,v)$ are adjacent exactly when $u$ and $v$ are adjacent in $P_n$.",
+      "id": "double-blow-up",
+      "lean_fragment": "noncomputable def PathDoubleBlowUpPGST.doubleBlowUp (n : ℕ) : Matrix (Fin 2 × Fin n) (Fin 2 × Fin n) ℂ :=\n  fun a b => PathDoubleBlowUpPGST.pathAdj n a.2 b.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every such $t,r$ and every vertex $u$ of $P_n$ with $2^{t-1}\\mid u$",
+      "id": "vertex-divisibility",
+      "lean_fragment": "∀ u : Fin (2 ^ t * r - 1), 2 ^ (t - 1) ∣ u.val + 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With $A$ the adjacency matrix of the double blow-up, set $U(s)=\\exp(isA)$ for $s\\in\\mathbb{R}$.",
+      "id": "adjacency-evolution",
+      "lean_fragment": "‖NormedSpace.exp ((-(τ k)) • ((-Complex.I) • A)) a b‖",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Pretty good state transfer between $x$ and $y$ means that there is a sequence $(s_k)_{k\\ge 0}$ of real times such that\n$$\n\\lim_{k\\to\\infty}\\left|U(s_k)_{x,y}\\right|=1.\n$$",
+      "id": "pgst-limit",
+      "lean_fragment": "∃ τ : ℕ → ℝ, Tendsto (fun k => ‖NormedSpace.exp ((-(τ k)) • ((-Complex.I) • A)) a b‖)\n    atTop (𝓝 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that, for every such $t,r$ and every vertex $u$ of $P_n$ with $2^{t-1}\\mid u$, the double blow-up of $P_n$ has no pretty good state transfer between $(0,u)$ and $(1,u)$?",
+      "id": "twin-nontransfer",
+      "lean_fragment": "¬ PathDoubleBlowUpPGST.PGST (PathDoubleBlowUpPGST.doubleBlowUp (2 ^ t * r - 1))\n        (0, u) (1, u)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3658b1980c828a2f3ee4749ac0aa01364598b38d",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target records the universal obstruction using the adjacency-matrix walk and a sequential limit of entry moduli. A proof of its negation can use a single admissible vertex pair with PGST.",
+      "credit": "Bikash Bhattacharjya, Hermie Monterde and Hiranmoy Pal propose Conjecture 1 in §8 of Quantum walks on blow-up graphs, arXiv:2308.13887v2. The cited TrureTuring declaration refutes it at paper vertex 4 of the eleven-vertex path.",
+      "motivation": "Theorems 8 and 9 leave a family of paths indexed by an exponent and an odd prime. Conjecture 1 asks whether the specified divisibility condition on the original vertex always obstructs transfer between its two copies.",
+      "statement": "Let $t\\ge 2$ be an integer and $r$ an odd prime, and set $n=2^t r-1$. Is it true that, for every such $t,r$ and every vertex $u$ of $P_n$ with $2^{t-1}\\mid u$, the double blow-up of $P_n$ has no pretty good state transfer between $(0,u)$ and $(1,u)$?",
+      "title": "Pretty good state transfer in double blow-ups of paths (Bhattacharjya–Monterde–Pal, Conjecture 1)"
+    },
+    "zh": {
+      "contribution": "Lean 目标以邻接矩阵量子游走及矩阵条目模长的序列极限表述这一全称命题。一组符合假设且发生近完美态转移的参数与顶点即可否证该命题。",
+      "credit": "Bikash Bhattacharjya、Hermie Monterde 和 Hiranmoy Pal 在 arXiv:2308.13887v2 第 8 节提出猜想 1。引用的 TrureTuring 声明用十一顶点路径图中原文编号为 4 的顶点否证这一猜想。",
+      "motivation": "论文定理 8 和 9 留下了一类由指数和奇素数确定的路径图。猜想 1 询问底图顶点满足所给整除条件时，是否总能排除该顶点两个副本之间的近完美态转移。",
+      "statement": "设 $t\\ge 2$ 为整数，$r$ 为奇素数，并令 $n=2^t r-1$。对每组这样的 $t,r$ 以及 $P_n$ 中满足 $2^{t-1}\\mid u$ 的每个顶点 $u$，在 $P_n$ 的二重吹胀图中，$(0,u)$ 和 $(1,u)$ 之间是否都不会发生近完美态转移？",
+      "title": "路径图二重吹胀中的近完美态转移（Bhattacharjya–Monterde–Pal 猜想 1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-225315-9921-PathDoubleBlowUpPGST",
+  "review_scope": {
+    "boundary_cases": "The smallest size is eleven. Both t and 2 ^ t * r are at least one, so subtracting one gives the same result in the natural numbers and the integers. The inherited adjacency rule applies at both endpoints.",
+    "correspondence": {
+      "conclusion": "Each eligible vertex is asserted to have no pretty good state transfer between its two copies in the double blow-up.",
+      "correspondence": "The Fin index is one below the paper label. Pairing that index with the copy coordinate gives the same twins, and the Lean norm limit is the manuscript PGST predicate.",
+      "definitions": "The frozen manuscript uses consecutive path labels, inherited adjacency on the two copies, the adjacency-matrix exponential, and convergence of transition-entry moduli to one.",
+      "hypotheses": "The exponent is an integer at least two, r is an odd prime, and the one-based label in the specified path is divisible by 2 raised to the exponent (t − 1).",
+      "reviewer": "site-review-OnRgqDnE_UxC4msiMYNzzsEN7V2KrBV5TRBHAQCQ6FE",
+      "scope": "The target registers the universal nontransfer conjecture. The follow-up classification in §12 and the periodicity and transfer questions for cones are independent.",
+      "source_statement": "Conjecture 1 in §8, p. 8 asserts nontransfer between the two copies of every eligible vertex. The first question in §12, p. 13 revisits this assertion."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines its own path, double blow-up, and PGST. The fixed TrureTuring dependency is imported by the separate proof candidate.",
+    "domains": "The parameter bounds permit natural-number representations. Fin n indexes the path, Fin 2 × Fin n indexes its double blow-up, and the walk uses real times and complex matrix entries.",
+    "nonvacuity": "At t = 2 and r = 3, the path has eleven vertices and paper label 4 is divisible by two. The fixed refutation uses its distinct twins.",
+    "preparer": "site-publication-3658b1980c828a2f3ee4749ac0aa01364598b38d",
+    "reviewer": "site-review-OnRgqDnE_UxC4msiMYNzzsEN7V2KrBV5TRBHAQCQ6FE",
+    "source_sha256": "6cfd880f83b6e06bc96e863d90f11d4a874542a50d29bd9b132cd718f96c4ed6",
+    "target_digest": "fef0ebcc4adf55c6ff16ac193972ccacce13710ada3b4b6918d91e680a479500"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bikash Bhattacharjya",
+      "Hermie Monterde",
+      "Hiranmoy Pal"
+    ],
+    "locator": "arXiv:2308.13887v2, §8 “Paths”, Conjecture 1, p. 8. The first question in the path paragraph of §12, p. 13, restates it.",
+    "path": "README.md",
+    "prior_credit": "Bhattacharjya, Monterde and Pal give the spectral criterion in Theorem 3 and identify the remaining path parameters after Theorems 8 and 9. They propose Conjecture 1 for that family. The cited TrureTuring declaration refutes the conjecture at $t=2$, $r=3$, $n=11$ and path vertex $u=4$.",
+    "revision": "3658b1980c828a2f3ee4749ac0aa01364598b38d",
+    "sha256": "6cfd880f83b6e06bc96e863d90f11d4a874542a50d29bd9b132cd718f96c4ed6"
+  },
+  "source_digest": "6cfd880f83b6e06bc96e863d90f11d4a874542a50d29bd9b132cd718f96c4ed6",
+  "sources": {
+    "README.md": {
+      "sha256": "6cfd880f83b6e06bc96e863d90f11d4a874542a50d29bd9b132cd718f96c4ed6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter\nopen scoped Topology Matrix.Norms.L2Operator\n\n/-- The path adjacency matrix. An index `i` has paper label `i.val + 1`. -/\nnoncomputable def PathDoubleBlowUpPGST.pathAdj (n : ℕ) : Matrix (Fin n) (Fin n) ℂ :=\n  fun i j => if i.val + 1 = j.val ∨ j.val + 1 = i.val then 1 else 0\n\n/-- Two copies of each path vertex, with adjacency inherited from the path. -/\nnoncomputable def PathDoubleBlowUpPGST.doubleBlowUp (n : ℕ) : Matrix (Fin 2 × Fin n) (Fin 2 × Fin n) ℂ :=\n  fun a b => PathDoubleBlowUpPGST.pathAdj n a.2 b.2\n\n/-- PGST for the adjacency-matrix walk `exp(isA)`, with real times indexed by `ℕ`. -/\ndef PathDoubleBlowUpPGST.PGST {V : Type*} [Fintype V] [DecidableEq V]\n    (A : Matrix V V ℂ) (a b : V) : Prop :=\n  ∃ τ : ℕ → ℝ, Tendsto (fun k => ‖NormedSpace.exp ((-(τ k)) • ((-Complex.I) • A)) a b‖)\n    atTop (𝓝 1)\n\n/-- Bhattacharjya–Monterde–Pal, Conjecture 1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ t r : ℕ, 2 ≤ t → r.Prime → Odd r →\n    ∀ u : Fin (2 ^ t * r - 1), 2 ^ (t - 1) ∣ u.val + 1 →\n      ¬ PathDoubleBlowUpPGST.PGST (PathDoubleBlowUpPGST.doubleBlowUp (2 ^ t * r - 1))\n        (0, u) (1, u)\n",
+    "state": "preparing",
+    "target_digest": "fef0ebcc4adf55c6ff16ac193972ccacce13710ada3b4b6918d91e680a479500"
+  },
+  "target_id": "proposition"
+}
